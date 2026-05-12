@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Premium URL Shortener with Analytics
+
+A full-stack, production-ready URL shortener built with Next.js, MongoDB, and Vanilla CSS. Features include rate limiting, custom aliases, click tracking, and a premium dark mode UI.
+
+## Features
+- **Short URL Generation:** Create collision-safe short URLs.
+- **Custom Aliases:** Allow users to define their own short codes.
+- **Analytics Dashboard:** Track total clicks, unique visitors, recent activity, and referrers.
+- **Rate Limiting:** Built-in IP-based token bucket rate limiting to prevent abuse.
+- **Clean UI:** Responsive, fast, and sleek dark mode design using pure Vanilla CSS.
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+- Node.js 18+ installed
+- MongoDB database (local or cloud like MongoDB Atlas)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+### Local Development
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+1. **Install Dependencies**
+   ```bash
+   npm install
+   ```
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+2. **Environment Variables**
+   Create a `.env.local` file in the root directory (you can copy from `.env.example`):
+   ```env
+   MONGODB_URI=mongodb://127.0.0.1:27017/url-shortener
+   ```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+3. **Start the Development Server**
+   ```bash
+   npm run dev
+   ```
 
-## Learn More
+4. **Open the App**
+   Visit `http://localhost:3000` to start shortening URLs!
 
-To learn more about Next.js, take a look at the following resources:
+## Deployment to Vercel
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+This application is fully optimized for Vercel deployment.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Push your code to a GitHub repository.
+2. Go to [Vercel](https://vercel.com/) and create a new project.
+3. Import your GitHub repository.
+4. Set the `MONGODB_URI` environment variable in the Vercel project settings to your production MongoDB Atlas connection string.
+5. Deploy!
 
-## Deploy on Vercel
+Vercel will automatically detect that this is a Next.js App Router project and configure the build settings.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Architecture & Design
+- **Next.js (App Router):** Fast, SEO-friendly framework for both frontend and backend APIs.
+- **MongoDB + Mongoose:** Flexible and scalable NoSQL database with strict schema validation.
+- **Vanilla CSS Modules:** Lightweight, fast, and component-scoped styling. No bloated tailwind classes.
